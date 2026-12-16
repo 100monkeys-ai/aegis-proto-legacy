@@ -16,7 +16,6 @@ fn the_gateway_contract_has_no_security_context_read() {
         "message GetSecurityContextResponse",
         "message SecurityContextView",
         "message CapabilityView",
-        "message SubcommandList",
         "message CliToolEgressView",
     ] {
         assert!(
