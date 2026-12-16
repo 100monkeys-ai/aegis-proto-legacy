@@ -336,8 +336,15 @@ message CapabilityView {
   string tool_pattern = 1;
   repeated string path_allowlist = 2;
   repeated string command_allowlist = 3;
-  repeated string subcommand_allowlist = 4;
+  // Per base command, the subcommands it may run.
+  map<string, SubcommandList> subcommand_allowlist = 4;
   repeated string domain_allowlist = 5;
+  // The largest response the capability allows, in bytes; 0 is no limit.
+  uint64 max_response_size = 6;
+}
+
+message SubcommandList {
+  repeated string subcommands = 1;
 }
 
 // A CLI tool's name and the hosts it reaches. Never its credential.
